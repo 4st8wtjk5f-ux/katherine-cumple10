@@ -1,0 +1,52 @@
+body{
+    margin:0;
+    font-family:Arial,sans-serif;
+    background:linear-gradient(180deg,#ffd6e8,#ffeef6);
+    color:#d63384;
+    text-align:center;
+}
+
+.contenedor{
+    max-width:500px;
+    margin:auto;
+    padding:20px;
+}
+
+h1{
+    font-size:42px;
+}
+
+h2{
+    color:#ff4f87;
+}
+
+.tarjeta{
+    background:white;
+    border-radius:20px;
+    padding:18px;
+    margin:20px 0;
+    box-shadow:0 5px 15px rgba(0,0,0,.15);
+}
+
+.boton{
+    display:inline-block;
+    background:#ff4f87;
+    color:white;
+    padding:16px 28px;
+    border-radius:40px;
+    text-decoration:none;
+    font-size:20px;
+    font-weight:bold;
+    margin:10px;
+}
+
+.boton:hover{
+    background:#ff2f73;
+}
+
+#countdown{
+    font-size:28px;
+    font-weight:bold;
+    color:#ff0066;
+    margin:20px 0;
+}
