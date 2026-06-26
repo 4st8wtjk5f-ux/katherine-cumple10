@@ -1,0 +1,157 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>Katherine cumple 10</title>
+  <style>
+    body{
+      margin:0;
+      font-family: Arial, sans-serif;
+      background: linear-gradient(180deg,#ffd6e8,#ffeef6);
+      overflow-x:hidden;
+      color:#d63384;
+      text-align:center;
+    }
+    .contenedor{
+      padding:20px;
+      max-width:500px;
+      margin:auto;
+    }
+    h1{
+      font-size:42px;
+      margin-top:20px;
+    }
+    .caja{
+      background:white;
+      border-radius:25px;
+      padding:20px;
+      margin:20px 0;
+      box-shadow:0 4px 10px rgba(0,0,0,.1);
+    }
+    .boton{
+      display:block;
+      background:#ff4d88;
+      color:white;
+      padding:18px;
+      border-radius:40px;
+      text-decoration:none;
+      font-weight:bold;
+      font-size:22px;
+      margin:25px auto;
+      width:85%;
+    }
+    .contador{
+      display:flex;
+      justify-content:center;
+      gap:10px;
+      flex-wrap:wrap;
+    }
+    .contador div{
+      background:white;
+      border-radius:20px;
+      padding:15px;
+      min-width:80px;
+      box-shadow:0 2px 6px rgba(0,0,0,.1);
+    }
+    .emoji{
+      font-size:28px;
+    }
+    .confeti{
+      position:fixed;
+      width:10px;
+      height:10px;
+      background:red;
+      top:-10px;
+      animation:caer 5s linear infinite;
+      opacity:.8;
+    }
+    @keyframes caer{
+      to{
+        transform:translateY(110vh) rotate(360deg);
+      }
+    }
+  </style>
+</head>
+<body>
+
+<script>
+for(let i=0;i<80;i++){
+  const c=document.createElement("div");
+  c.className="confeti";
+  c.style.left=Math.random()*100+"%";
+  c.style.animationDelay=Math.random()*5+"s";
+  c.style.background=["#ff4d88","#ff80ab","#ff1744","#ffd54f"][Math.floor(Math.random()*4)];
+  document.body.appendChild(c);
+}
+</script>
+
+<div class="contenedor">
+  <div class="emoji">🎀🍒💖✨</div>
+  <h2>¡Estás invitado a celebrar los 10 años de!</h2>
+  <h1>Katherine</h1>
+
+  <div class="caja">
+    <h2>⏳ Cuenta regresiva</h2>
+    <div class="contador" id="contador"></div>
+  </div>
+
+  <div class="caja">
+    <h2>📅 Información del evento</h2>
+    <p><b>8 de Agosto de 2026</b></p>
+    <p><b>3:00 pm</b></p>
+    <p>📍 Calle Tejocote mz.62 lt.17, Col. Xalpa, Iztapalapa.</p>
+  </div>
+
+  <div class="caja">
+    <h2>🏊 ¡Será una Pool Party!</h2>
+    <p>No olvides traer:</p>
+    <p>👙 Traje de baño</p>
+    <p>🩴 Sandalias</p>
+  </div>
+
+  <div class="caja">
+    <h2>🍔 Hora de comida</h2>
+    <h1 style="font-size:50px">4:00 pm</h1>
+  </div>
+
+  <a class="boton" href="https://maps.app.goo.gl/aRZen3L6MKv1FCoz7" target="_blank">
+    📍 VER UBICACIÓN
+  </a>
+
+  <a class="boton" style="background:#25D366"
+     href="https://wa.me/?text=Estás invitado al cumpleaños de Katherine 🎉💖" target="_blank">
+     💬 Compartir por WhatsApp
+  </a>
+
+  <p style="margin:40px 0;font-size:22px;font-weight:bold;">
+    🎉 ¡Te esperamos para celebrar juntos! 🎉
+  </p>
+</div>
+
+<script>
+const destino = new Date("2026-08-08T15:00:00").getTime();
+
+function actualizar(){
+  const ahora = new Date().getTime();
+  const diferencia = destino - ahora;
+
+  const dias = Math.floor(diferencia / (1000*60*60*24));
+  const horas = Math.floor((diferencia % (1000*60*60*24)) / (1000*60*60));
+  const minutos = Math.floor((diferencia % (1000*60*60)) / (1000*60));
+  const segundos = Math.floor((diferencia % (1000*60)) / 1000);
+
+  document.getElementById("contador").innerHTML = `
+    <div><h2>${dias}</h2><small>Días</small></div>
+    <div><h2>${horas}</h2><small>Horas</small></div>
+    <div><h2>${minutos}</h2><small>Min</small></div>
+    <div><h2>${segundos}</h2><small>Seg</small></div>
+  `;
+}
+
+setInterval(actualizar,1000);
+actualizar();
+</script>
+
+</body>
+</html>
